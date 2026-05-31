@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>智能八音盒 — Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header: State Machine -->
+    <header id="header">
+      <span class="logo">♪ 智能八音盒</span>
+      <div class="state-indicator">
+        <span class="state-dot" id="state-indicator"></span>
+        <span id="state-label">空闲 Idle</span>
+      </div>
+    </header>
+
+    <!-- Main: 3-panel layout -->
+    <div id="main">
+      <!-- Left: Sensor Topology -->
+      <section class="panel panel-left">
+        <div class="panel-header">感知拓扑 Sensor Topology</div>
+        <div class="panel-body">
+          <div class="chart-section">
+            <div class="chart-title">动能波形 Motion Waveform (motion_index)</div>
+            <div class="chart-canvas-wrap">
+              <canvas id="motion-canvas"></canvas>
+            </div>
+          </div>
+          <div class="chart-section">
+            <div class="chart-title">分贝柱状图 Decibel Level</div>
+            <div class="chart-canvas-wrap">
+              <canvas id="decibel-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Center: Derivation White-box -->
+      <section class="panel panel-center">
+        <div class="panel-header">推导白盒 Computation White-box</div>
+        <div class="panel-body">
+          <div id="matrix-equation">
+            <span style="color:var(--text-muted)">Waiting for sensor data...</span>
+          </div>
+
+          <div class="probability-section">
+            <div class="probability-label">联合概率 Joint Probability P(S_t ∩ S_{t-1})</div>
+            <div class="probability-track">
+              <div class="probability-fill" id="probability-bar" style="width:0%"></div>
+            </div>
+            <span id="probability-value">--</span>
+          </div>
+
+          <div id="vmusic-display">
+            <span style="color:var(--text-muted)">Awaiting computation...</span>
+          </div>
+
+          <div class="panel-header" style="margin:0 -14px">生成 Prompt</div>
+          <div id="prompt-display">
+            <span style="color:var(--text-muted);font-size:11px">Awaiting Music Agent output...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Bus Log Console -->
+      <section class="panel panel-right">
+        <div class="panel-header">总线日志 Bus Console</div>
+        <div id="terminal-container">
+          <div id="terminal-output">
+            <div class="terminal-line">
+              <span class="terminal-time">[--:--:--]</span>
+              <span class="terminal-agent agent-system">[BUS] System:</span>
+              <span class="terminal-msg">Waiting for initialization...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters: dependencies first) -->
+  <script src="js/event-bus.js"></script>
+  <script src="js/mock-sensor.js"></script>
+  <script src="js/math-agent.js"></script>
+  <script src="js/music-agent.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

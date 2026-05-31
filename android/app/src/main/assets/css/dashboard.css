@@ -1,0 +1,364 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #0a0e14;
+  --bg-secondary: #12171f;
+  --bg-panel: #161c26;
+  --border: #1f2937;
+  --text-primary: #e0e6ed;
+  --text-secondary: #8899aa;
+  --text-muted: #4a5568;
+  --accent-cyan: #00e5ff;
+  --accent-green: #00e676;
+  --accent-amber: #ffab00;
+  --accent-magenta: #e040fb;
+  --accent-red: #ff5252;
+  --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+/* ── App Container ───────────────────────────────────────── */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+#header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+#header .logo {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent-cyan);
+}
+
+.state-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.state-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.state-dot.sensing  { background: var(--accent-cyan);    box-shadow: 0 0 8px var(--accent-cyan); }
+.state-dot.computing { background: var(--accent-amber);   box-shadow: 0 0 8px var(--accent-amber); }
+.state-dot.generating { background: var(--accent-magenta); box-shadow: 0 0 8px var(--accent-magenta); }
+.state-dot.playing  { background: var(--accent-green);   box-shadow: 0 0 8px var(--accent-green); }
+
+#state-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+/* ── Main Content ────────────────────────────────────────── */
+#main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Panels ──────────────────────────────────────────────── */
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-left   { width: 280px; flex-shrink: 0; border-right: 1px solid var(--border); }
+.panel-center { flex: 1; border-right: 1px solid var(--border); }
+.panel-right  { width: 380px; flex-shrink: 0; }
+
+.panel-header {
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+/* ── Left Panel: Sensor Charts ───────────────────────────── */
+.chart-section {
+  margin-bottom: 16px;
+}
+
+.chart-title {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.chart-canvas-wrap {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.chart-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 140px;
+}
+
+/* ── Center Panel: Matrix White-box ──────────────────────── */
+#matrix-equation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.matrix-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.matrix-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.matrix-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.matrix-row {
+  display: flex;
+  gap: 6px;
+}
+
+.matrix-row span,
+.matrix-col span {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 11px;
+  min-width: 36px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.matrix-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.matrix-col.highlight span {
+  color: var(--accent-amber);
+  border-color: var(--accent-amber);
+}
+
+.matrix-col.accent span {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+}
+
+.matrix-op {
+  font-size: 18px;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+/* V_music bars */
+#vmusic-display {
+  margin-bottom: 20px;
+}
+
+.vmusic-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.vmusic-label {
+  width: 60px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.vmusic-bar-container {
+  flex: 1;
+  height: 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.vmusic-bar {
+  display: block;
+  height: 100%;
+  border-radius: 1px;
+  transition: width 0.5s ease;
+}
+
+.vmusic-bar.energy  { background: linear-gradient(90deg, var(--accent-red), var(--accent-amber)); }
+.vmusic-bar.valence { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta)); }
+.vmusic-bar.bpm     { background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan)); }
+
+.vmusic-val {
+  width: 48px;
+  font-size: 11px;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+/* Joint Probability indicator */
+.probability-section {
+  margin-bottom: 20px;
+}
+
+.probability-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+}
+
+.probability-track {
+  height: 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.probability-fill {
+  height: 100%;
+  background: var(--accent-amber);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+  min-width: 2px;
+}
+
+#probability-value {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+/* Prompt card */
+#prompt-display {
+  margin-top: 16px;
+}
+
+.prompt-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--accent-cyan);
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.prompt-field {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.prompt-field:last-child { border-bottom: none; }
+
+.prompt-key {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.prompt-val {
+  color: var(--accent-cyan);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ── Right Panel: Terminal ────────────────────────────────── */
+#terminal-container {
+  height: 100%;
+  overflow-y: auto;
+  background: #0a0c10;
+  padding: 10px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#terminal-output {
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.terminal-time {
+  color: var(--text-muted);
+}
+
+.terminal-agent {
+  font-weight: 600;
+}
+
+.terminal-agent.agent-mathagent  { color: var(--accent-amber); }
+.terminal-agent.agent-musicagent { color: var(--accent-magenta); }
+.terminal-agent.agent-native     { color: var(--accent-green); }
+.terminal-agent.agent-system     { color: var(--accent-cyan); }
+
+.terminal-msg {
+  color: var(--text-secondary);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #334155; }
